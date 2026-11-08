@@ -18,8 +18,10 @@ namespace kp::lift {
 
     static constexpr int UP_MV = 12000;
     static constexpr int DOWN_MV = 4000;   // the switch only clicks reliably below full speed
-    static constexpr int HOME_MV = 4000;
+    static constexpr int HOME_MV = 3500;
     static constexpr uint32_t HOME_TIMEOUT_MS = 3500;
+    static constexpr uint32_t HOME_CONFIRM_MS = 80;  // switch must read pressed this long to count
+    static constexpr uint32_t HOME_PUSH_MS = 250;    // keep pushing briefly after contact
 
     static constexpr int AUTO_RPM = 200;   // go_to and bump_up
     static constexpr double ARRIVED_DEG = 10.0;
@@ -36,8 +38,8 @@ namespace kp::lift {
     static bool is_homed = true;
     static bool is_homing_running = false;
     static bool is_bumping = false;
-    static bool is_stopped = false;     // set by stop_all(); cleared by any new lift command
-    static bool home_abort = false;     // set by L1/L2 during homing; home_worker checks it
+    static bool is_stopped = false;  // set by stop_all() and release(); cleared by any new lift command
+    static bool home_abort = false;  // set by L1/L2 during homing; home_worker checks it
 
     static uint32_t stall_since = 0;
     static int stall_dir = 0;  // direction that is stalled; ignored until the button is let go
@@ -139,6 +141,49 @@ namespace kp::lift {
         is_coasting = true;
     }
 
+    // Let go of the lift completely: coast, zero voltage, no hold current.
+    // Same as stop_all(); used when homing times out.
+    void release() {
+        is_stopped = true;
+        stall_since = 0;
+        stall_dir = 0;
+        last_dir = 0;
+        stop_holding();
+        lift_motors.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
+        lift_motors.move_voltage(0);
+        is_coasting = true;
+    }
+
+    // Auto command: lower the lift to the switch. If the switch isn't hit within
+    // timeout_ms, let go of the lift instead of holding it in the air.
+    void lower_or_release(int timeout_ms) {
+        if (is_homing_running || is_bumping) {
+            return;
+        }
+
+        is_stopped = false;
+        stop_holding();
+        lift_motors.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
+
+        const uint32_t start = pros::millis();
+        while (!is_bottom() && (pros::millis() - start < (uint32_t)timeout_ms)) {
+            lift_motors.move_voltage(-DOWN_MV);
+            pros::delay(10);
+        }
+
+        if (is_bottom()) {
+            // Reached the switch: cut power and re-zero the encoders.
+            coast();
+            pros::delay(80);
+            lift_motors.tare_position_all();
+            is_homed = true;
+        } else {
+            // Timed out short of the switch: let go.
+            printf("[lift] lower timed out, releasing\n");
+            release();
+        }
+    }
+
     void set_power(int input) {
         // L1/L2 during homing: cancel the homing. The button is still held on the next
         // teleop tick, so that call applies the drive normally.
@@ -208,7 +253,7 @@ namespace kp::lift {
         if (is_homing_running || is_bumping) {
             return;
         }
-        // After stop_all(), don't re-engage the hold on every teleop tick
+        // After stop_all() or release(), don't re-engage the hold on every teleop tick
         if (is_stopped) {
             return;
         }
@@ -277,23 +322,51 @@ namespace kp::lift {
             return;
         }
 
-        // Stops early if the switch is hit, the timeout runs out, or L1/L2 cancels it
-        while (!is_bottom() && !home_abort && (pros::millis() - start_time < HOME_TIMEOUT_MS)) {
+        uint32_t pressed_since = 0;
+        bool reached = false;
+
+        // Drive down until the switch has read pressed for HOME_CONFIRM_MS, the timeout
+        // runs out, or L1/L2 cancels it.
+        while (!home_abort && (pros::millis() - start_time < HOME_TIMEOUT_MS)) {
+            if (is_bottom()) {
+                if (pressed_since == 0) {
+                    pressed_since = pros::millis();
+                }
+                if (pros::millis() - pressed_since >= HOME_CONFIRM_MS) {
+                    reached = true;
+                    break;
+                }
+            } else {
+                pressed_since = 0;
+            }
             lift_motors.move_voltage(-HOME_MV);
             pros::delay(10);
         }
 
-        const bool aborted = home_abort;
-        const bool reached = is_bottom();
-        coast();
-        pros::delay(80);
-
-        // Only a real switch click is a zero. On a timeout or abort the old zero stays,
-        // the lift keeps working, and driving it down onto the switch re-zeroes it.
+        // Once confirmed, keep pushing briefly so the bands can't lift it off the switch.
         if (reached) {
+            const uint32_t push_start = pros::millis();
+            while (pros::millis() - push_start < HOME_PUSH_MS) {
+                lift_motors.move_voltage(-HOME_MV);
+                pros::delay(10);
+            }
+        }
+
+        const bool aborted = home_abort;
+
+        if (reached) {
+            coast();
+            pros::delay(80);
             lift_motors.tare_position_all();
             is_homed = true;
+        } else if (aborted) {
+            // Cancelled with L1/L2: hold in place. The next teleop tick applies the button.
+            hold();
+        } else {
+            // Timed out short of the switch: let go so the lift isn't held in the air.
+            release();
         }
+
         home_abort = false;
         is_homing_running = false;
 

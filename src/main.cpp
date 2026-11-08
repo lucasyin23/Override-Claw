@@ -7,8 +7,10 @@ void initialize() {
     pros::lcd::initialize();
     kp::chassis::initialize();
     // First entry = the default auton. With nothing recorded it does nothing.
+    kp::automation::set("AL2", automation::allianceleft2);
+    kp::automation::set("AL1", automation::allianceleft1);
+    kp::automation::set("goal", automation::goalleft); 
     kp::automation::set("recorded", kp::pathrec::play_recorded);
-    kp::automation::set("drive", automation::drive);
     kp::controller::initialize();
     kp::lift::initialize();
     kp::claw::initialize();
@@ -24,8 +26,7 @@ void autonomous() {
 }
 
 void opcontrol() {
-    // The team presses A before plugging in. This covers forgetting: on field control
-    // the setup screen would leave the lift and claw dead.
+    //  Press A before plugging in
     if (pros::competition::is_connected()) {
         kp::controller::ready();
     }
@@ -41,7 +42,7 @@ void opcontrol() {
         LCD_1("# %s # %s", alliance, kp::automation::title())
         LCD_2("A:READY / X:RESET / Y:RECORD / B:PLAY / L1:PRINT")
         LCD_3("R1:ATM NEXT / R2:ATM RUN / DN:ATM TESTER")
-        LCD_4("LF:PID ANGLE / RT:PID LINEAR / UP:VISION")
+        LCD_4("LF:PID ANGLE / RT:PID LINEAR")
 
         kp::chassis::refresh_xy();
 

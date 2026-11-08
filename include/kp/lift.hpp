@@ -16,9 +16,15 @@ namespace kp::lift {
     void tare_position();
     double get_position();
 
+    void stop_all();                    // X button: cut power until L1/L2 is pressed
+    void release();                     // let go of the lift completely (coast, no hold)
+
     // Autonomous: start moving to a height (does not block), then optionally wait.
     void go_to(double degrees);
     void wait_until_there(int timeout_ms);
+
+    // Autonomous: lower to the switch. If it isn't hit within timeout_ms, release the lift.
+    void lower_or_release(int timeout_ms);
 
     void log_status();       // one line per call to `pros terminal`
 }

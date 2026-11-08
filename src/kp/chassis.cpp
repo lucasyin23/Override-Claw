@@ -13,7 +13,7 @@ namespace kp::chassis {
     pros::Rotation horizontal_encoder(3);
     // pros::Rotation vertical_encoder(-10);
 
-    lemlib::TrackingWheel horizontal(&horizontal_encoder, lemlib::Omniwheel::NEW_275, -3.25);
+   lemlib::TrackingWheel horizontal(&horizontal_encoder, lemlib::Omniwheel::NEW_275, -3.25);
    //  lemlib::TrackingWheel vertical(&vertical_encoder, lemlib::Omniwheel::NEW_275, 0); 
 
     // drivetrain settings
@@ -22,7 +22,7 @@ namespace kp::chassis {
                                   11.25, // track width
                                   lemlib::Omniwheel::NEW_325,
                                   360, // drivetrain rpm on the wheels
-                                  2 // horizontal drift is 2. If we had traction wheels, it would have been 8
+                                  0 // horizontal drift is 2. If we had traction wheels, it would have been 8
     );
 
     // angular motion controller
@@ -38,9 +38,9 @@ namespace kp::chassis {
     );
 
     // lateral motion controller
-    lemlib::ControllerSettings linear_controller(0, // proportional gain (kP)
+    lemlib::ControllerSettings linear_controller(8, // proportional gain (kP)
                                                 0, // integral gain (kI)
-                                                0, // derivative gain (kD)
+                                                2.5, // derivative gain (kD)
                                                 3, // anti windup
                                                 1, // small error range, in inches
                                                 100, // small error range timeout, in milliseconds
@@ -52,7 +52,7 @@ namespace kp::chassis {
     // sensors for odometry
     lemlib::OdomSensors sensors(nullptr, // vertical tracking wheel dont have
                                 nullptr, // vertical tracking wheel 2, set to nullptr as we don't have a second one
-                                &horizontal, // horizontal tracking wheel dont have
+                                &horizontal, // horizontal tracking wheel
                                 nullptr, // horizontal tracking wheel 2, set to nullptr as we don't have a second one
                                 &imu // inertial sensor
     );

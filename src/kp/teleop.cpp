@@ -13,7 +13,7 @@ namespace kp::teleop {
             kp::claw::toggle();
         }
 
-        // Only bump when the toggle just closed the claw on something
+        // Only bump when the claw just closed
         if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
             kp::claw::toggle();
             if (kp::claw::is_extended()) {
@@ -21,9 +21,12 @@ namespace kp::teleop {
             }
         }
 
-        //Toggle the toggle
+        //Toggle mechanism Controls
         if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
             kp::toggle::toggle();
+        }
+        else if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
+            kp::toggle::spin_one_turn();
         }
 
         // Lift Controls
