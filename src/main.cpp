@@ -7,6 +7,7 @@ void initialize() {
     pros::lcd::initialize();
     kp::chassis::initialize();
     // First entry = the default auton. With nothing recorded it does nothing.
+    kp::automation::set("AR2", automation::allianceright2);
     kp::automation::set("AL2", automation::allianceleft2);
     kp::automation::set("AL1", automation::allianceleft1);
     kp::automation::set("goal", automation::goalleft); 
