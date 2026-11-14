@@ -88,7 +88,7 @@ namespace kp::pathrec {
 
         Item it;
         if (dist < POS_EPS) {
-            if (std::fabs(dtheta) < THETA_EPS) { // below both thresholds: not a motion
+            if (std::fabs(dtheta) < THETA_EPS) { // below both thresholds: not a motion 
                 it.kind = Kind::WAIT;
                 it.t = 0;
             } else {
