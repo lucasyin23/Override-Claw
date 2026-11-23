@@ -62,8 +62,8 @@ namespace automation {
         chassis->waitUntilDone();
         chassis->moveToPoint( 33, -23,1200, {.forwards = false,.minSpeed = 10}, false);
         chassis->waitUntilDone();
-        kp::lift::go_to(400);
-        pros::delay(150);
+        kp::lift::go_to(370);
+        pros::delay(170);
         kp::claw::toggle();
         pros::delay(100);
         // Face Towards Loaders
@@ -288,17 +288,17 @@ namespace automation {
         chassis->setPose(0, 0, 0);
         // Spin Toggle
         kp::toggle::spin_one_turn();
-        kp::lift::go_to(100);
+        kp::lift::go_to(120);
         // Score Preload
         chassis->moveToPoint( 0,-7.2, 500, {.forwards = false,.minSpeed = 10}, false);
         kp::lift::go_to(320);
         chassis->waitUntilDone();
-        chassis->turnToHeading(70, 400, {.maxSpeed = 50}, false);
+        chassis->turnToHeading(75, 1000, {.maxSpeed = 50}, false);
         chassis->waitUntilDone();
-        chassis->moveToPoint(-15.1, -16.5, 800, {.forwards = false,.maxSpeed = 70}, false);
+        chassis->moveToPoint(-16, -16.5, 800, {.forwards = false,.maxSpeed = 70}, false);
         chassis->waitUntilDone();
         kp::lift::go_to(0);
-        pros::delay(50);
+        pros::delay(100);
         kp::claw::toggle();
         pros::delay(200);
         // Pickup First Pin & Cup
