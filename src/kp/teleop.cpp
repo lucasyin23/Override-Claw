@@ -42,7 +42,7 @@ namespace kp::teleop {
 
         // Toggle Blocker Controls
         if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
-            kp::blocker::toggle();
+            kp::block::toggle();
         }
 
         // Homing Reset

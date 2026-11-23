@@ -1,8 +1,8 @@
 #pragma once
 
-namespace kp::blocker {
+namespace kp::block {
     void initialize();
-    void set(bool down);   // true = blocker down, false = blocker up
+    void set(bool down);   // true = block down, false = block up
     void toggle();
     bool is_down();
 }

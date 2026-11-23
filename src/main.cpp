@@ -19,6 +19,7 @@ void initialize() {
     kp::lift::initialize();
     kp::claw::initialize();
     kp::toggle::initialize();
+    kp::block::initialize();
 }
 
 void disabled() {}
@@ -44,12 +45,13 @@ void opcontrol() {
 
         LCD_MAIN_CLEAR
         LCD_1("# %s # %s", alliance, kp::automation::title())
-        LCD_2("A:READY / X:RESET / Y:RECORD / B:PLAY / L1:PRINT")
+        LCD_2("A:READY / X:RESET / Y:RECORD / B:PLAY / UP:PRINT")
         LCD_3("R1:ATM NEXT / R2:ATM RUN / DN:ATM TESTER")
         LCD_4("LF:PID ANGLE / RT:PID LINEAR")
 
         kp::chassis::refresh_xy();
 
+        // PID Adjustments
         if (CTRL_PRESS_ONCE(LEFT)) {
             kp::chassis::launch_angular_adjustment();
         }
@@ -62,6 +64,7 @@ void opcontrol() {
             kp::automation::launch_selection();
         }
 
+        // Automation Controls
         if (CTRL_PRESS_ONCE(R1)) {
             kp::automation::next();
         }
@@ -72,15 +75,21 @@ void opcontrol() {
             }
         }
 
-        if (CTRL_PRESS_ONCE(L2)) {
-            kp::claw::toggle();
-        }
-
         if (CTRL_PRESS_ONCE(X)) {
             kp::chassis::reset();
             CTRL_VIBRATE(".")
         }
 
+        // Mechanism Controls
+        if (CTRL_PRESS_ONCE(L2)) {
+            kp::claw::toggle();
+        }
+
+        if (CTRL_PRESS_ONCE(L1)) {
+            kp::block::toggle();
+        }
+
+        // Path Recording Controls
         if (CTRL_PRESS_ONCE(Y)) {
             kp::path_recorder::run();
         }
@@ -89,10 +98,11 @@ void opcontrol() {
             kp::pathrec::play_recorded();
         }
 
-        if (CTRL_PRESS_ONCE(L1)) {
+        if (CTRL_PRESS_ONCE(UP)) {
             kp::path_recorder::dump_saved();
         }
 
+        // Ready
         if (CTRL_PRESS_ONCE(A)) {
             kp::controller::ready();
             kp::controller::short_delay();
