@@ -40,6 +40,11 @@ namespace kp::teleop {
             kp::lift::brake();
         }
 
+        // Toggle Blocker Controls
+        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            kp::blocker::toggle();
+        }
+
         // Homing Reset
         if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
             kp::lift::home(); // Runs in background task, does not freeze controls

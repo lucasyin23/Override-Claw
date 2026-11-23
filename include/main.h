@@ -50,6 +50,7 @@
 #include "kp/claw.hpp"
 #include "kp/utility.hpp"
 #include "kp/toggle.hpp"
+#include "kp/block.hpp"
 #include "kp/teleop.hpp"
 #include "kp/path_recording.hpp"
 #include "kp/path_recorder.hpp"
