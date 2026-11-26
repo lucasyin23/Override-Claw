@@ -73,6 +73,56 @@ namespace automation {
         chassis->turnToHeading(-110, 700, {.maxSpeed=50}, false);
         chassis->waitUntilDone();
     }
+
+    void alliancewallright2(){
+        lemlib::Chassis *chassis = kp::chassis::get_chassis();
+        chassis->setPose(0, 0, 0);
+        // Spin Toggle
+        kp::toggle::spin_one_turn();
+        kp::lift::go_to(120);
+        // Score Preload
+        chassis->moveToPoint( 0,-17.5, 600, {.forwards = false,.minSpeed = 10}, false);
+        kp::lift::go_to(320);
+        chassis->waitUntilDone();
+        chassis->turnToHeading(90, 500, {.maxSpeed = 60}, false);
+        chassis->waitUntilDone();
+        chassis->moveToPoint(-14.8, -17.7, 700, {.forwards = false,.minSpeed = 20}, false);
+        chassis->waitUntilDone();
+        kp::lift::go_to(0);
+        pros::delay(100);
+        kp::claw::toggle();
+        pros::delay(200);
+        // Pickup First Pin & Cup
+        chassis->moveToPoint(-8, -18, 500, {.forwards = true,.minSpeed = 20}, false);
+        chassis->waitUntilDone();
+        chassis->turnToHeading(140, 600, {.maxSpeed = 40}, false);
+        chassis->waitUntilDone();
+        kp::lift::go_to(130);
+        chassis->moveToPoint(-16.5, -7.7, 1000, {.forwards = false,.maxSpeed = 70}, false);
+        chassis->waitUntilDone();
+        // Curve: left side slower than right, so the robot swings clockwise while backing up
+        kp::chassis::drive_sides(-4000, -7000, 400);
+        // Correct the position to the target
+        chassis->moveToPose(-23.4, -6,165, 400, {.forwards = false, .maxSpeed = 50}, false);
+        chassis->waitUntilDone();
+        chassis->moveToPoint(-24.2, -5, 300, {.forwards = false, .minSpeed = 30}, false);
+        kp::claw::toggle();
+        pros::delay(170);
+        kp::lift::go_to(500);
+        pros::delay(50);
+        // Score First Pin & Cup
+        chassis->turnToHeading(90, 400, {.minSpeed=30}, false);
+        chassis->waitUntilDone();
+        chassis->moveToPoint(-7, -5.3, 500, {.forwards = true,.minSpeed = 20}, false);
+        chassis->waitUntilDone();
+        chassis->turnToHeading(70, 400, {.minSpeed=30}, false);
+        chassis->waitUntilDone();
+        chassis->moveToPoint(-16.7, -12, 500, {.forwards = false,.minSpeed = 40}, false); 
+        chassis->waitUntilDone();
+        kp::lift::go_to(130);
+        kp::claw::toggle();
+
+    }
     
     void allianceright2(){
         lemlib::Chassis *chassis = kp::chassis::get_chassis();

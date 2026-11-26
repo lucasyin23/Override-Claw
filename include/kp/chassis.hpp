@@ -39,4 +39,5 @@ namespace kp::chassis {
   void refresh_xy();
   void set_tank_velocity(double left, double right);
 
+      void drive_sides(int left_mv, int right_mv, int time_ms);
 }

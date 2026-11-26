@@ -295,6 +295,16 @@ namespace kp::chassis {
     chassis -> calibrate();
   }
 
+    // Run each side at its own voltage (-12000 to 12000 mV) for a set time, then stop.
+    // Left faster than right curves the robot to the right.
+    void drive_sides(int left_mv, int right_mv, int time_ms) {
+        left_motors.move_voltage(left_mv);
+        right_motors.move_voltage(right_mv);
+        pros::delay(time_ms);
+        left_motors.move_voltage(0);
+        right_motors.move_voltage(0);
+    }
+
   void refresh_xy() {
     LCD_7(LCD_HORIZONTAL_LINE);
     LCD_8("X: %7.2f Y: %7.2f T: %7.2f", chassis -> getPose().x, chassis -> getPose().y, chassis -> getPose().theta);
