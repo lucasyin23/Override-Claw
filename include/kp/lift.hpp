@@ -2,7 +2,7 @@
 #include "api.h"
 
 namespace kp::lift {
-    constexpr double BUMP_DEG = 120.0;
+    constexpr double BUMP_DEG = 300.0;
 
     void initialize();
     void set_power(int input);

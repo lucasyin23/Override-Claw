@@ -79,10 +79,10 @@ namespace automation {
         chassis->setPose(0, 0, 0);
         // Spin Toggle
         kp::toggle::spin_one_turn();
-        kp::lift::go_to(120);
+        kp::lift::go_to(140);
         // Score Preload
-        chassis->moveToPoint( 0,-17.5, 600, {.forwards = false,.minSpeed = 10}, false);
-        kp::lift::go_to(320);
+        chassis->moveToPoint( 0,-17.7, 600, {.forwards = false,.minSpeed = 10}, false);
+        kp::lift::go_to(330);
         chassis->waitUntilDone();
         chassis->turnToHeading(90, 500, {.maxSpeed = 60}, false);
         chassis->waitUntilDone();
@@ -103,7 +103,7 @@ namespace automation {
         // Curve: left side slower than right, so the robot swings clockwise while backing up
         kp::chassis::drive_sides(-4000, -7000, 400);
         // Correct the position to the target
-        chassis->moveToPose(-23.4, -6,165, 400, {.forwards = false, .maxSpeed = 50}, false);
+        chassis->moveToPose(-23.7, -6,165, 400, {.forwards = false, .maxSpeed = 50}, false);
         chassis->waitUntilDone();
         chassis->moveToPoint(-24.2, -5, 300, {.forwards = false, .minSpeed = 30}, false);
         kp::claw::toggle();
@@ -115,13 +115,16 @@ namespace automation {
         chassis->waitUntilDone();
         chassis->moveToPoint(-7, -5.3, 500, {.forwards = true,.minSpeed = 20}, false);
         chassis->waitUntilDone();
-        chassis->turnToHeading(70, 400, {.minSpeed=30}, false);
+        chassis->turnToHeading(72, 400, {.minSpeed=30}, false);
         chassis->waitUntilDone();
-        chassis->moveToPoint(-16.7, -12, 500, {.forwards = false,.minSpeed = 40}, false); 
+        chassis->moveToPoint(-18, -13, 500, {.forwards = false,.minSpeed = 40}, false); 
         chassis->waitUntilDone();
         kp::lift::go_to(130);
+        pros::delay(20);
         kp::claw::toggle();
+        pros::delay(150);
 
+        // Pickup Second Pin & Cup
     }
     
     void allianceright2(){
