@@ -1,7 +1,8 @@
 namespace automation {
-  void goalleft();
   void allianceleft1();
-  void alliancewallright2();
+  void alliancerightwall21();
+  void alliancerightwall11();
+  void alliancerightwall3();
   void allianceleft2();
   void allianceright2();
   void allianceright11();

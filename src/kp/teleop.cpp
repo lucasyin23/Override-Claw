@@ -44,6 +44,9 @@ namespace kp::teleop {
         if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
             kp::block::toggle();
         }
+        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
+            kp::block::touch_toggle();
+        }
 
         // Homing Reset
         if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
