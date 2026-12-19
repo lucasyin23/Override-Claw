@@ -9,11 +9,23 @@ namespace kp::teleop {
     }
 
     void tick() {
+        // Lift Controls
+        if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+            kp::lift::set_power(127);
+        }
+        else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+            kp::lift::set_power(-127);
+        }
+        else if (!kp::lift::is_homing()) {
+            kp::lift::brake();
+        }
+
+        // Claw Controls
         if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
             kp::claw::toggle();
         }
 
-        // Only bump when the claw just closed
+            // Only bump when the claw just closed
         if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
             kp::claw::toggle();
             if (kp::claw::is_extended()) {
@@ -27,17 +39,6 @@ namespace kp::teleop {
         }
         else if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
             kp::toggle::spin_one_turn();
-        }
-
-        // Lift Controls
-        if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-            kp::lift::set_power(127);
-        }
-        else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-            kp::lift::set_power(-127);
-        }
-        else if (!kp::lift::is_homing()) {
-            kp::lift::brake();
         }
 
         // Toggle Blocker Controls

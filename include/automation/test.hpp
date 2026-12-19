@@ -7,5 +7,7 @@ namespace automation {
   void allianceright2();
   void allianceright11();
   void allianceleft11();
+  void allianceleftwall11();
+  void alliancerightwall111();
   void skills();
 }
