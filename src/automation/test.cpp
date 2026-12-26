@@ -425,7 +425,7 @@ namespace automation {
         chassis->waitUntilDone(); 
         chassis->moveToPoint(4, -11, 500, {.forwards = false,.minSpeed = 15, .earlyExitRange=0.5}, false); 
         chassis->waitUntilDone();
-        chassis->turnToHeading(-83, 300, {.maxSpeed=80}, false); /*
+        chassis->turnToHeading(-83, 300, {.maxSpeed=80}, false); 
         chassis->moveToPoint(13, -15.4,  800, {.forwards = false,.minSpeed = 15, .earlyExitRange=0.5}, false);
         kp::lift::go_to(500);
         pros::delay(50);
@@ -457,7 +457,7 @@ namespace automation {
         pros::delay(100);
         chassis->moveToPoint(-0, -38, 500, {.forwards = true,.minSpeed = 30}, false);
         chassis->turnToHeading(107, 500, {.maxSpeed=80}, false);
-        chassis->waitUntilDone(); */
+        chassis->waitUntilDone(); 
     }
 
     void allianceleft2(){
@@ -550,13 +550,13 @@ namespace automation {
         kp::lift::go_to(0);
         pros::delay(100);
         chassis->turnToHeading(-32, 700, {.maxSpeed = 40}, false);
-        chassis->waitUntilDone();  
+        chassis->waitUntilDone();  /*
         chassis->moveToPoint( 19, -35.1 ,1200, {.forwards = false,.maxSpeed = 60}, false);
         chassis->waitUntilDone();
         kp::claw::toggle();
         pros::delay(150);
         kp::lift::go_to(500);
-        pros::delay(150); 
+        pros::delay(150); /*
         // Score First Pin & Cup 
         chassis->turnToHeading(165, 700, {.maxSpeed=60}, false);
         chassis->waitUntilDone();
@@ -592,7 +592,7 @@ namespace automation {
         pros::delay(100);
         chassis->moveToPoint(8.8, -20.5, 700, {.forwards = true,.minSpeed = 10}, false);
         chassis->waitUntilDone();
-        kp::lift::lower_or_release(700); 
+        kp::lift::lower_or_release(700); */
     }
 
     void allianceleft1(){
