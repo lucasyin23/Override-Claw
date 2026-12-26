@@ -6,4 +6,5 @@ namespace kp::toggle {
     void toggle();
     bool is_on();
     void spin_one_turn();
+    bool spin_done();
 }

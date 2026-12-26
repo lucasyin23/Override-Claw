@@ -22,7 +22,7 @@ namespace kp::chassis {
                                   11.25, // track width
                                   lemlib::Omniwheel::NEW_325,
                                   360, // drivetrain rpm on the wheels
-                                  0 // horizontal drift is 2. If we had traction wheels, it would have been 8
+                                  2 // horizontal drift is 2. If we had traction wheels, it would have been 8
     );
 
     // angular motion controller
