@@ -23,7 +23,7 @@ namespace kp::lift {
     static constexpr uint32_t HOME_CONFIRM_MS = 80;  // switch must read pressed this long to count
     static constexpr uint32_t HOME_PUSH_MS = 250;    // keep pushing briefly after contact
 
-    static constexpr int AUTO_RPM = 200;   // go_to and bump_up
+    static constexpr int AUTO_RPM = 180;   // go_to and bump_up
     static constexpr double ARRIVED_DEG = 10.0;
     static constexpr double FLOOR_DEG = 10.0;
 

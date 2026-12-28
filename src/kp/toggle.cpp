@@ -8,9 +8,9 @@ namespace kp::toggle {
     static uint32_t spin_started = 0;
 
     static constexpr int SPIN_POWER = 70;     // out of 127
-    static constexpr int ONE_TURN_DEG = 360;
+    static constexpr int ONE_TURN_DEG = 335;
     static constexpr int ONE_TURN_RPM = 500;  // blue gearset, 600 RPM max
-    static constexpr uint32_t ONE_TURN_TIMEOUT_MS = 3000;
+    static constexpr uint32_t ONE_TURN_TIMEOUT_MS = 2000;
 
     void initialize() {
         toggle_motor.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
@@ -32,6 +32,7 @@ namespace kp::toggle {
         return is_spinning;
     }
 
+    // Starts one full turn and returns right away. Used by teleop.
     void spin_one_turn() {
         is_spinning = false;
         spin_active = true;
@@ -41,6 +42,8 @@ namespace kp::toggle {
         toggle_motor.move_relative(ONE_TURN_DEG, ONE_TURN_RPM);
     }
 
+    // True when the spin has finished, timed out, or was never started.
+    // Call it once per teleop loop so a stalled spin still times out.
     bool spin_done() {
         if (!spin_active) {
             return true;
@@ -56,5 +59,13 @@ namespace kp::toggle {
             return true;
         }
         return false;
+    }
+
+    // Auton only: start one full turn and wait until it finishes or times out.
+    void spin_auton() {
+        spin_one_turn();
+        while (!spin_done()) {
+            pros::delay(10);
+        }
     }
 }

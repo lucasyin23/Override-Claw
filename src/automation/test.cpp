@@ -10,7 +10,7 @@ namespace automation {
         lemlib::Chassis *chassis = kp::chassis::get_chassis();
         chassis->setPose(0, 0, 0);
         // Spin Toggle
-        kp::toggle::spin_one_turn();
+        kp::toggle::spin_auton();
         kp::lift::go_to(320);
         // Score Preload
         chassis->moveToPoint( 0,-7.2, 500, {.forwards = false,.minSpeed = 20}, false);
@@ -77,7 +77,7 @@ namespace automation {
         lemlib::Chassis *chassis = kp::chassis::get_chassis();
         chassis->setPose(0, 0, 0);
         // Spin Toggle
-        kp::toggle::spin_one_turn();
+        kp::toggle::spin_auton();
         kp::lift::go_to(320);
         // Score Preload
         chassis->moveToPoint( 0,-7.2, 500, {.forwards = false,.minSpeed = 20}, false);
@@ -147,7 +147,7 @@ namespace automation {
         lemlib::Chassis *chassis = kp::chassis::get_chassis();
         chassis->setPose(0, 0, 0);
         // Spin Toggle
-        kp::toggle::spin_one_turn();
+        kp::toggle::spin_auton();
         kp::lift::go_to(140);
         // Score Preload
         chassis->moveToPoint( 0,-16, 550, {.forwards = false,.minSpeed = 10, .earlyExitRange=0.5}, false);
@@ -198,7 +198,7 @@ namespace automation {
         chassis->setPose(0, 0, 0);
         chassis->setPose(0, 0, 0);
         // Spin Toggle
-        kp::toggle::spin_one_turn();
+        kp::toggle::spin_auton();
         kp::lift::go_to(320);
         // Score Preload
         chassis->moveToPoint( 0,-16.5, 500, {.forwards = false,.minSpeed = 40}, false);
@@ -291,7 +291,7 @@ namespace automation {
         chassis->setPose(0, 0, 0);
         chassis->setPose(0, 0, 0);
         // Spin Toggle
-        kp::toggle::spin_one_turn();
+        kp::toggle::spin_auton();
         kp::lift::go_to(320);
         // Score Preload
         chassis->moveToPoint( 0,-16.5, 500, {.forwards = false,.minSpeed = 40}, false);
@@ -379,91 +379,273 @@ namespace automation {
         kp::claw::toggle(); 
     }
 
+    void localSAWP(){
+        lemlib::Chassis *chassis = kp::chassis::get_chassis();
+        chassis->setPose(0, 0, 0);
+        // Spin Toggle
+        kp::toggle::spin_auton();
+        kp::lift::go_to(320);
+        // Score Preload
+        chassis->moveToPoint( 0,-7.2, 310, {.forwards = false,.minSpeed = 20}, false);
+        chassis->turnToHeading(75, 315, {.maxSpeed = 60, .minSpeed = 10}, false);
+        chassis->moveToPoint(-16.2, -16.5, 600, {.forwards = false,.maxSpeed=80, .minSpeed = 30, .earlyExitRange=0.5}, false);
+        chassis->waitUntilDone();
+        pros::delay(50);
+        kp::lift::go_to(40);
+        pros::delay(150);
+        kp::claw::toggle();
+        pros::delay(100); 
+        // Pickup First Pin & Cup 
+        chassis->moveToPoint(-8.5, -12.4, 350, {.forwards = true,.minSpeed = 20}, false);
+        chassis->waitUntilDone(); 
+        kp::lift::go_to(0);
+        pros::delay(100);
+        chassis->turnToHeading(-10.5, 400, {.maxSpeed = 65,.minSpeed=15}, false);
+        chassis->waitUntilDone(); 
+        chassis->moveToPoint(-4.6, -33.5, 720, {.forwards = false, .maxSpeed=92, .minSpeed = 10, .earlyExitRange=0.25}, false);
+        chassis->waitUntilDone();
+        kp::claw::toggle();
+        pros::delay(120);
+        kp::lift::go_to(670);
+        pros::delay(150); 
+        // Score First Pin & Cup
+        chassis->turnToHeading(-4, 200, {.maxSpeed=85, .minSpeed=10}, false);
+        chassis->moveToPoint(-1, -58, 480, {.forwards = false,.maxSpeed=80,.minSpeed=20, .earlyExitRange=0.25}, false);
+        chassis->waitUntilDone();
+        pros::delay(200);
+        kp::lift::go_to(570);
+        pros::delay(130);
+        kp::claw::toggle();
+        pros::delay(50);  
+        // Pick up Second Pin & Cup
+        chassis->moveToPoint(-2.7, -48, 380, {.forwards = true,.maxSpeed = 65, .minSpeed=10, .earlyExitRange=0.5}, false);
+        kp::lift::go_to(0);
+        chassis->waitUntilDone();
+        chassis->turnToHeading(104, 450, {.maxSpeed=65, .minSpeed=10}, false);
+        chassis->waitUntilDone(); 
+        chassis->moveToPoint(-17.2, -46.3, 570, {.forwards = false,.maxSpeed = 80, .minSpeed=10, .earlyExitRange=0.25}, false);
+        chassis->waitUntilDone();
+        pros::delay(50);
+        kp::claw::toggle(); 
+        pros::delay(10);
+        kp::lift::go_to(500); 
+        pros::delay(80);
+        // Score Second Pin & Cup
+        chassis->turnToHeading(160, 400, {.maxSpeed=70, .minSpeed=10}, false);
+        chassis->waitUntilDone(); 
+        chassis->moveToPoint(-26, -27.5, 470, {.forwards =false,.maxSpeed=85,.minSpeed = 10, .earlyExitRange=0.5}, false);
+        chassis->waitUntilDone(); 
+        pros::delay(130);
+        kp::lift::go_to(230);
+        pros::delay(130);
+        kp::claw::toggle();
+        pros::delay(50); 
+        // Pickup Third Pin & Cup
+        chassis->moveToPoint(-23.3, -37.4, 400, {.forwards = true,.maxSpeed = 65, .minSpeed=10, .earlyExitRange=0.5}, false);
+        chassis->waitUntilDone();
+        kp::lift::go_to(0);
+        pros::delay(50);  
+        chassis->turnToHeading(116, 320, {.maxSpeed=65, .minSpeed=10}, false);
+        chassis->waitUntilDone(); 
+        chassis->moveToPoint(-42.4, -24.2, 800, {.forwards = false,.maxSpeed = 85, .minSpeed=5, .earlyExitRange=0.5}, false);
+        chassis->waitUntilDone();
+        pros::delay(50);
+        kp::claw::toggle();
+        pros::delay(10); 
+        kp::lift::go_to(640);
+        pros::delay(80);
+        // Score Third Pin & Cup
+        chassis->moveToPoint(-21.5, -39, 485, {.maxSpeed=90, .minSpeed = 10, .earlyExitRange=0.5}, false);
+        chassis->waitUntilDone();
+        chassis->turnToHeading(21, 410, {.maxSpeed=65, .minSpeed=10}, false);
+        chassis->waitUntilDone();
+        chassis->moveToPoint(-48., -81, 990, {.forwards = false,.maxSpeed=95, .minSpeed=25, .earlyExitRange=1}, false);
+        chassis->waitUntilDone(); 
+        pros::delay(300);
+        kp::lift::go_to(300);
+        pros::delay(200);
+        kp::claw::toggle(); 
+        // Do Toggles
+        chassis->moveToPoint(-43, -71, 400, {.forwards = true,.maxSpeed=100, .minSpeed=20, .earlyExitRange=0.5}, false);
+        chassis->waitUntilDone();
+        kp::lift::lower_or_release(100);
+        chassis->turnToHeading(88, 320, {.maxSpeed=90, .minSpeed=10}, false);
+        chassis->waitUntilDone();
+        chassis->moveToPoint(-64, -71.5, 250, {.forwards = false, .minSpeed=120}, false);
+        chassis->waitUntilDone();
+        chassis->moveToPoint(-74, -71.5, 400, {.forwards = false, .maxSpeed=120,.minSpeed=127}, false);
+        chassis->waitUntilDone();
+        chassis->moveToPoint(-59, -71.5, 310, { .minSpeed=80,}, false);
+        chassis->waitUntilDone();
+        chassis->moveToPoint(-66, -71.5, 380, {.forwards = false, .maxSpeed=100,.minSpeed=80, }, false);
+        chassis->waitUntilDone();
+        // Push Alliance
+        chassis->moveToPoint(-67, -70,200, {.forwards=true, .minSpeed=60});
+        chassis->turnToHeading(0, 300, {.maxSpeed=80, .minSpeed=10}, false);
+        chassis->waitUntilDone();
+        chassis->moveToPoint(-66, -20, 1000, {.forwards = true, .maxSpeed=127, .minSpeed=127}, false);
+        chassis->waitUntilDone(); 
+    }
+
+    void localwallSAWP(){
+        lemlib::Chassis *chassis = kp::chassis::get_chassis(); 
+        chassis->setPose(0, 0, 0);
+        chassis->setPose(0, 0, 0);
+        // Spin Toggle
+        kp::toggle::spin_auton();
+        kp::lift::go_to(320);
+        // Score Preload
+        chassis->moveToPoint( 0,-16.5, 470, {.forwards = false,.minSpeed = 40}, false);
+        chassis->waitUntilDone();
+        chassis->turnToHeading(90, 390, {.maxSpeed = 65}, false);
+        chassis->waitUntilDone();
+        chassis->moveToPoint(-15.5, -18, 630, {.forwards = false,.minSpeed = 20,}, false);
+        chassis->waitUntilDone();
+        kp::lift::go_to(40);
+        pros::delay(140);
+        kp::claw::toggle();
+        pros::delay(150);
+        // Pickup First Pin & Cup
+        chassis->moveToPoint(-8, -18, 480, {.forwards = true,.minSpeed = 20, .earlyExitRange=1}, false);
+        chassis->waitUntilDone();
+        kp::lift::go_to(0);
+        chassis->turnToHeading(135, 597, {.maxSpeed = 40}, false);
+        chassis->waitUntilDone();
+        kp::lift::go_to(220);
+        chassis->moveToPoint(-17.5, -7, 950, {.forwards = false,.maxSpeed = 70, .earlyExitRange=2}, false);
+        chassis->waitUntilDone(); 
+        // Curve: left side slowerthan right, so the robot swings clockwise while backing up
+        kp::chassis::drive_sides(-4000, -10000, 400);
+        // Correct the position to the target
+        chassis->moveToPose(-28, -6,172, 600, {.forwards = false, .horizontalDrift=0, .maxSpeed = 90, }, false);
+        chassis->moveToPoint(-29, -3, 400, {.forwards = false, .minSpeed = 70}, false);
+        kp::claw::toggle();
+        pros::delay(50);
+        kp::lift::go_to(670);
+        pros::delay(50);
+        // Score First Pin & Cup
+        chassis->turnToHeading(90, 500, {.minSpeed=50}, false);
+        chassis->waitUntilDone(); 
+        chassis->moveToPoint(-8.7, -1, 500, {.forwards = true,.minSpeed = 20,}, false);
+        chassis->waitUntilDone(); 
+        chassis->turnToHeading(51.5, 390, {.maxSpeed=90, .minSpeed=20}, false); 
+        chassis->moveToPoint(-18.5, -9.8, 420, {.forwards = false,.minSpeed = 20, .earlyExitRange=0.5}, false); 
+        kp::lift::go_to(300);
+        pros::delay(150);
+        kp::claw::toggle();
+        pros::delay(200); 
+        chassis->waitUntilDone();  
+        // Pickup Second Pin & Cup
+        chassis->moveToPoint(-8, -4, 490, {.forwards = true,.minSpeed = 15, .earlyExitRange=0.25}, false);
+        chassis->waitUntilDone();
+        kp::lift::go_to(0);
+        pros::delay(50); 
+        chassis->turnToHeading(-13, 420, {.maxSpeed=80, .minSpeed=10}, false);
+        chassis->waitUntilDone();  
+        chassis->moveToPoint(-4, -29.6, 890, {.forwards = false, .maxSpeed = 78, .minSpeed=23,}, false);
+        chassis->waitUntilDone();
+        kp::claw::toggle(); 
+        pros::delay(50);
+        kp::lift::go_to(700);
+        pros::delay(90); 
+        // Score Second Pin & Cup 
+        chassis->turnToHeading(0, 250, {.maxSpeed=80, .minSpeed=10}, false);
+        chassis->moveToPoint(-2, -54.5, 520, {.forwards = false,.maxSpeed=75,.minSpeed=20, .earlyExitRange=0.25}, false);
+        chassis->waitUntilDone(); 
+        pros::delay(120);
+        kp::lift::go_to(370);
+        pros::delay(160);
+        kp::claw::toggle();
+        pros::delay(50); 
+        // Pickup Third Pin & Cup
+        chassis->moveToPoint(-3.3, -34, 500, {.forwards = true,.maxSpeed=65, .minSpeed = 15, .earlyExitRange=0.25}, false);
+        chassis->waitUntilDone();
+        kp::lift::go_to(0); 
+        chassis->turnToHeading(94, 400, {.maxSpeed=60, .minSpeed=10}, false);
+        chassis->waitUntilDone(); 
+        pros::delay(50);  
+        chassis->moveToPoint(-17.5, -38.3, 500, {.forwards = false,.maxSpeed=70, .minSpeed = 10, .earlyExitRange=0.5}, false);
+        chassis->waitUntilDone();
+        kp::claw::toggle(); 
+    }
+
     void alliancerightwall11(){
         lemlib::Chassis *chassis = kp::chassis::get_chassis(); 
         chassis->setPose(0, 0, 0);
         chassis->setPose(0, 0, 0);
         // Spin Toggle
-        kp::toggle::spin_one_turn();
+        kp::toggle::spin_auton();
         kp::lift::go_to(320);
         // Score Preload
-        chassis->moveToPoint( 0,-16.5, 500, {.forwards = false,.minSpeed = 40}, false);
+        chassis->moveToPoint( 0,-17, 450, {.forwards = false,.minSpeed = 40}, false);
         chassis->waitUntilDone();
-        chassis->turnToHeading(90, 450, {.maxSpeed = 60}, false);
+        chassis->turnToHeading(90, 380, {.maxSpeed = 65}, false);
         chassis->waitUntilDone();
-        chassis->moveToPoint(-14.4, -18, 650, {.forwards = false,.minSpeed = 20, .earlyExitRange = 0.5}, false);
+        chassis->moveToPoint(-15.5, -18.5, 630, {.forwards = false,.minSpeed = 20,}, false);
         chassis->waitUntilDone();
         kp::lift::go_to(40);
-        pros::delay(150);
+        pros::delay(140);
         kp::claw::toggle();
         pros::delay(150);
         // Pickup First Pin & Cup
-        chassis->moveToPoint(-8, -18, 500, {.forwards = true,.minSpeed = 20, .earlyExitRange=1}, false);
+        chassis->moveToPoint(-8, -18, 470, {.forwards = true,.minSpeed = 20, .earlyExitRange=1}, false);
         chassis->waitUntilDone();
         kp::lift::go_to(0);
-        chassis->turnToHeading(135, 600, {.maxSpeed = 40}, false);
+        chassis->turnToHeading(135, 597, {.maxSpeed = 40}, false);
         chassis->waitUntilDone();
         kp::lift::go_to(200);
-        chassis->moveToPoint(-17.5, -7, 1000, {.forwards = false,.maxSpeed = 70, .earlyExitRange=2}, false);
+        chassis->moveToPoint(-17.5, -7, 940, {.forwards = false,.maxSpeed = 70, .earlyExitRange=2}, false);
         chassis->waitUntilDone(); 
         // Curve: left side slowerthan right, so the robot swings clockwise while backing up
         kp::chassis::drive_sides(-4000, -10000, 400);
         // Correct the position to the target
-        chassis->moveToPose(-28, -6,172, 500, {.forwards = false, .horizontalDrift=0, .maxSpeed = 90}, false);
+        chassis->moveToPose(-28, -6,172, 500, {.forwards = false, .horizontalDrift=0, .maxSpeed = 90, }, false);
         chassis->moveToPoint(-29, -3, 300, {.forwards = false, .minSpeed = 70}, false);
         kp::claw::toggle();
         pros::delay(50);
-        kp::lift::go_to(700);
+        kp::lift::go_to(600);
         pros::delay(50);
         // Score First Pin & Cup
         chassis->turnToHeading(90, 400, {.minSpeed=50}, false);
         chassis->waitUntilDone(); 
-        chassis->moveToPoint(-5.9, -7, 500, {.forwards = true,.minSpeed = 20,}, false);
+        chassis->moveToPoint(-8.7, -1, 500, {.forwards = true,.minSpeed = 20,}, false);
         chassis->waitUntilDone(); 
-        chassis->turnToHeading(-40, 400, {.maxSpeed=60}, false);
-        chassis->waitUntilDone(); 
-        chassis->moveToPoint(4, -11, 500, {.forwards = false,.minSpeed = 15, .earlyExitRange=0.5}, false); 
-        chassis->waitUntilDone();
-        chassis->turnToHeading(83, 300, {.maxSpeed=80}, false); /*
-        chassis->moveToPoint(13, -15.4,  800, {.forwards = false,.minSpeed = 15, .earlyExitRange=0.5}, false);
-        kp::lift::go_to(500);
-        pros::delay(50);
+        chassis->turnToHeading(49.5, 380, {.maxSpeed=80, .minSpeed=15}, false);
+        chassis->moveToPoint(-18.5, -9.8, 420, {.forwards = false,.minSpeed = 20, .earlyExitRange=0.5}, false); 
+        kp::lift::go_to(300);
+        pros::delay(120);
         kp::claw::toggle();
         pros::delay(200); 
-        chassis->waitUntilDone(); 
+        chassis->waitUntilDone();  
         // Pickup Second Pin & Cup
-        chassis->moveToPoint(-2, -16, 800, {.forwards = true,.minSpeed = 20}, false);
+        chassis->moveToPoint(-8, -4, 490, {.forwards = true,.minSpeed = 15, .earlyExitRange=0.25}, false);
         chassis->waitUntilDone();
         kp::lift::go_to(0);
         pros::delay(50); 
-        chassis->turnToHeading(0, 500, {.maxSpeed=50}, false);
+        chassis->turnToHeading(-13.5, 420, {.maxSpeed=80, .minSpeed=10}, false);
+        chassis->waitUntilDone(); 
+        chassis->moveToPoint(-4, -28.7, 830, {.forwards = false, .maxSpeed = 85, .minSpeed=15, .earlyExitRange=0.25}, false);
         chassis->waitUntilDone();
-        chassis->moveToPoint(-2.5, -31.5, 1100, {.forwards = false, .maxSpeed = 60, .earlyExitRange=0.5}, false);
-        chassis->waitUntilDone();
+        kp::claw::toggle(); 
+        pros::delay(50);
+        kp::lift::go_to(700);
+        pros::delay(90); 
+        // Score Second Pin & Cup 
+        chassis->turnToHeading(0, 250, {.maxSpeed=80, .minSpeed=10}, false);
+        chassis->moveToPoint(-2, -54, 1000, {.forwards = false,.maxSpeed=60,.minSpeed=20, .earlyExitRange=0.25}, false);
+        chassis->waitUntilDone(); 
+        pros::delay(120);
+        kp::lift::go_to(370);
+        pros::delay(180);
         kp::claw::toggle();
         pros::delay(50);
-        kp::lift::go_to(1500);
-        pros::delay(200);
-        // Score Second Pin & Cup
-        chassis->turnToHeading(0, 400, {.maxSpeed=50}, false);
-        chassis->waitUntilDone();
-        chassis->moveToPoint(-0, -55, 900, {.forwards = false,.maxSpeed = 70}, false);
-        chassis->waitUntilDone();
-        pros::delay(100);
-        kp::lift::lower_or_release(400); 
-        pros::delay(400);
-        kp::claw::toggle();
-        pros::delay(100);
-        chassis->moveToPoint(-0, -38, 500, {.forwards = true,.minSpeed = 30}, false);
-        chassis->turnToHeading(107, 500, {.maxSpeed=80}, false);
-        chassis->waitUntilDone(); */
     }
 
     void allianceleft2(){
         lemlib::Chassis *chassis = kp::chassis::get_chassis();
         chassis->setPose(0, 0, 0);
         // Spin Toggle
-        kp::toggle::spin_one_turn();
+        kp::toggle::spin_auton();
         kp::lift::go_to(320);
         // Score Preload
         chassis->moveToPoint( 0,-7.2, 500, {.forwards = false,.minSpeed = 10}, false); 
@@ -530,7 +712,7 @@ namespace automation {
         lemlib::Chassis *chassis = kp::chassis::get_chassis();
         chassis->setPose(0, 0, 0);
         // Spin Toggle
-        kp::toggle::spin_one_turn();
+        kp::toggle::spin_auton();
         kp::lift::go_to(320);
         // Score Preload
         chassis->moveToPoint( 0,-7.2, 500, {.forwards = false,.minSpeed = 10}, false); 
@@ -599,7 +781,7 @@ namespace automation {
         chassis->setPose(0, 0, 0);
         // Spin Toggle
         kp::lift::go_to(100);
-        kp::toggle::spin_one_turn();
+        kp::toggle::spin_auton();
         // Score Preload
         chassis->moveToPoint( 0,-7.2, 500, {.forwards = false,.minSpeed = 10}, false);
         kp::lift::go_to(300); 
