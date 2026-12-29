@@ -8,12 +8,12 @@ void initialize() {
     pros::lcd::initialize();
     kp::chassis::initialize();
     // First entry = the default auton. With nothing recorded it does nothing.
+    kp::automation::set("AR111", automation::allianceright111);
+    kp::automation::set("AR21", automation::allianceright21 );
     kp::automation::set("LSAWP", automation::localSAWP);
     kp::automation::set("AR2", automation::allianceright2);
     kp::automation::set("ARW21", automation::alliancerightwall21);
     kp::automation::set("ARW11", automation::alliancerightwall11);
-    kp::automation::set("WLAWP", automation::localwallSAWP);
-    kp::automation::set("ARW3GOAL", automation::alliancerightwall111);
     kp::automation::set("AR11", automation::allianceright11);
     kp::automation::set("AL2", automation::allianceleft2);
     kp::automation::set("AL11", automation::allianceleft11);

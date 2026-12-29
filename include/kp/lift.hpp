@@ -20,7 +20,8 @@ namespace kp::lift {
     void release();                     // let go of the lift completely (coast, no hold)
 
     // Autonomous: start moving to a height (does not block), then optionally wait.
-    void go_to(double degrees);
+    // rpm is optional; the default is 180 RPM.
+    void go_to(double degrees, int rpm = 180);
     void wait_until_there(int timeout_ms);
 
     // Autonomous: lower to the switch. If it isn't hit within timeout_ms, release the lift.

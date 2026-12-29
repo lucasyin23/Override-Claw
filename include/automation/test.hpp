@@ -12,4 +12,6 @@ namespace automation {
   void skills();
   void localwallSAWP();
   void localSAWP();
+  void allianceright21();
+  void allianceright111();
 }

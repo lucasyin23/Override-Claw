@@ -23,7 +23,7 @@ namespace kp::lift {
     static constexpr uint32_t HOME_CONFIRM_MS = 80;  // switch must read pressed this long to count
     static constexpr uint32_t HOME_PUSH_MS = 250;    // keep pushing briefly after contact
 
-    static constexpr int AUTO_RPM = 180;   // go_to and bump_up
+    static constexpr int AUTO_RPM = 180;   // default for go_to and bump_up
     static constexpr double ARRIVED_DEG = 10.0;
     static constexpr double FLOOR_DEG = 10.0;
 
@@ -291,8 +291,9 @@ namespace kp::lift {
         return is_bumping;
     }
 
-    // Each motor moves relative to its own encoder, so small differences can't make them fight.
-    void go_to(double degrees) {
+    // Start moving to an absolute height (degrees from the zeroed position).
+    // Does not block; call wait_until_there() afterward if the next step needs the lift in place.
+    void go_to(double degrees, int rpm) {
         if (is_homing_running) {
             return;
         }
@@ -302,7 +303,7 @@ namespace kp::lift {
         stop_holding();
         go_to_target = degrees;
         lift_motors.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-        lift_motors.move_relative(degrees - get_position(), AUTO_RPM);
+        lift_motors.move_relative(degrees - get_position(), rpm);
     }
 
     void wait_until_there(int timeout_ms) {
